@@ -1,0 +1,11 @@
+horario_utc,conta,ip,evento
+2026-12-01T09:10:00,demo,192.0.2.10,login_failed
+2026-12-01T09:10:30,bia,198.51.100.8,login_failed
+2026-12-01T09:11:00,demo,192.0.2.10,login_failed
+2026-12-01T09:12:00,bia,198.51.100.8,login_success
+2026-12-01T09:13:00,demo,192.0.2.10,login_success
+2026-12-01T09:19:00,demo,192.0.2.10,logout
+2026-12-01T09:20:00,leo,203.0.113.7,login_failed
+2026-12-01T09:21:00,leo,203.0.113.7,login_failed
+2026-12-01T09:22:00,leo,203.0.113.9,login_success
+2026-12-01T09:27:00,leo,203.0.113.7,login_success

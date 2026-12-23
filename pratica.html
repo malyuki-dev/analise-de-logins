@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Um login merece atenção? | Laboratório 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#102e43;font:17px/1.55 system-ui,sans-serif}main{max-width:900px;padding:30px 18px 64px;margin:auto}
+header{background:#092e42;color:white;padding:28px 30px;border-radius:16px}header small{color:#80e4ce;font-weight:700;letter-spacing:.11em}h1,h2{line-height:1.2}h1{font-size:clamp(26px,5vw,42px);margin:12px 0 8px}h2{font-size:23px;margin:0 0 13px}p{margin:8px 0 15px}header p{margin-bottom:0}section{background:white;border:1px solid #cedde6;margin-top:18px;padding:24px;border-radius:16px}
+table{width:100%;font-size:15px;border-collapse:collapse;text-align:left;white-space:nowrap}td,th{padding:9px;border-bottom:1px solid #deebef}th{background:#edf4f7}code,td{font-family:Consolas,monospace}.table{overflow:auto}button,select{font:inherit;color:#12405b;padding:10px 15px;background:white;border:1px solid #a4b9c4;border-radius:9px;margin:5px 5px 5px 0;cursor:pointer}button:hover,button[aria-pressed=true]{background:#0a625c;color:white}button:focus-visible,select:focus-visible{outline:3px solid #be7d12}output{display:block;margin-top:12px;background:#e9f7f2;padding:14px;border-left:4px solid #087364}output:empty{display:none}a{color:#005e64;font-weight:600}summary{cursor:pointer;color:#005e64;font-weight:600}.bar{height:10px;border-radius:8px;background:#d7e0e7;overflow:hidden;margin:14px 0}#progress{background:#0a756a;height:100%;width:0}small{font-size:14px}.answer{display:block;width:100%;text-align:left}.good{color:#06655b}.fail{color:#a94418}@media(max-width:500px){section,header{padding:16px}td,th{padding:6px;font-size:14px}}
+</style>
+<main>
+<header><small>LABORATÓRIO 01 &nbsp; / &nbsp; SEGURANÇA DEFENSIVA</small>
+<h1>Um login merece atenção?</h1>
+<p>Leia as evidências e tome uma decisão. São dez eventos fictícios de 1º de dezembro de 2026. Horários em UTC.</p></header>
+<div class="bar"><div id="progress"></div></div><small id="count" aria-live="polite">0 de 3 etapas concluídas</small>
+<section><h2>1. Encontre a sequência</h2>
+<p>A cada sucesso, procure duas ou mais falhas da <strong>mesma conta e do mesmo IP</strong> nos cinco minutos anteriores. Inclua o instante inicial. Cada sucesso zera a contagem daquele par.</p>
+<label>Filtrar por conta <select id="account"><option value="">Todas</option><option>demo</option><option>bia</option><option>leo</option></select></label>
+<div class="table"><table><thead><tr><th>Hora</th><th>Conta</th><th>IP de origem</th><th>Evento</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary>Consultar o inglês técnico</summary><p><code>login_failed</code> significa falha ao entrar. <code>login_success</code> indica acesso bem-sucedido. <code>logout</code> indica saída.</p></details>
+<p><strong>Qual conta gera um alerta?</strong></p>
+<div id="q1"><button>demo</button><button>bia</button><button>leo</button></div><output id="a1" aria-live="polite"></output></section>
+<section><h2>2. Separe evidência de hipótese</h2>
+<p>O que você escreveria no relatório sobre a conta <code>demo</code>?</p>
+<div id="q2"><button class="answer">A conta foi invadida.</button><button class="answer">Duas falhas foram seguidas de um sucesso. É preciso confirmar quem entrou.</button><button class="answer">A saída às 09:19 comprova que o acesso foi legítimo.</button></div><output id="a2" aria-live="polite"></output></section>
+<section><h2>3. Experimente mudar um segundo</h2>
+<p>Na conta <code>leo</code>, as falhas foram às 09:20 e 09:21 no IP final <code>.7</code>. O sucesso das 09:22 veio do IP final <code>.9</code>. Altere apenas o horário do último sucesso no IP final <code>.7</code>.</p>
+<p><strong>Em qual horário as duas falhas ainda contam?</strong></p>
+<div id="q3"><button>09:27:00</button><button>09:25:01</button><button>09:25:00</button></div><output id="a3" aria-live="polite"></output>
+<p><small>A simulação não altera o CSV. Suas respostas ficam nesta página até você recarregá-la.</small></p></section>
+<section id="finish" hidden><h2>Agora explique com suas palavras</h2><p>Escreva três frases sobre o que aconteceu, o que ainda não dá para afirmar e qual informação você buscaria em seguida.</p><p>Em inglês, comece com <em>Two failed logins were followed by...</em></p><a href="https://github.com/malyuki-dev/analise-de-logins/blob/main/RELATORIO.md">Comparar com o relatório no GitHub</a></section>
+</main>
+<script>
+const by=id=>document.getElementById(id);
+const events=[["2026-12-01T09:10:00", "demo", "192.0.2.10", "login_failed"], ["2026-12-01T09:10:30", "bia", "198.51.100.8", "login_failed"], ["2026-12-01T09:11:00", "demo", "192.0.2.10", "login_failed"], ["2026-12-01T09:12:00", "bia", "198.51.100.8", "login_success"], ["2026-12-01T09:13:00", "demo", "192.0.2.10", "login_success"], ["2026-12-01T09:19:00", "demo", "192.0.2.10", "logout"], ["2026-12-01T09:20:00", "leo", "203.0.113.7", "login_failed"], ["2026-12-01T09:21:00", "leo", "203.0.113.7", "login_failed"], ["2026-12-01T09:22:00", "leo", "203.0.113.9", "login_success"], ["2026-12-01T09:27:00", "leo", "203.0.113.7", "login_success"]];
+const complete=new Set();
+function render(){
+ by('rows').replaceChildren();
+ for(const [time,user,ip,kind] of events){
+  if(by('account').value && by('account').value!==user)continue;
+  const row=by('rows').insertRow();
+  for(const s of [time.slice(11),user,ip,kind])row.insertCell().textContent=s;
+  row.cells[3].className=kind==='login_failed'?'fail':kind==='login_success'?'good':'';
+ }
+}
+by('account').onchange=render;render();
+function question(id,correct,explain){
+ const buttons=Array.from(by('q'+id).querySelectorAll('button'));
+ buttons.forEach((b,i)=>b.onclick=()=>{
+  buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===b)));
+  if(i===correct)complete.add(id);
+  by('a'+id).textContent=explain(i,b.textContent);
+  by('count').textContent=complete.size+' de 3 etapas concluídas';
+  by('progress').style.width=(complete.size*100/3)+'%';
+  by('finish').hidden=complete.size!==3;
+ });
+}
+question(1,0,i=>['Correto. Às 09:13, as duas falhas de demo ainda estão na janela de cinco minutos e vieram do mesmo IP.','A conta bia teve apenas uma falha. Confira se você misturou as contas.','Compare os IPs às 09:21 e 09:22. Depois calcule quantos minutos se passaram até 09:27.'][i]);
+question(2,1,i=>['Uma senha digitada errado também pode explicar as falhas. Falta confirmar a identidade de quem entrou.','Correto. O próximo passo é verificar o dispositivo e confirmar por um canal conhecido se o usuário reconhece o acesso.','Sair da conta não identifica quem entrou. Tente de novo.'][i]);
+question(3,2,(i,time)=>{
+ const end=Date.parse('2026-12-01T'+time+'Z'),start=end-300000;
+ const n=events.filter(([t,u,ip,k])=>u==='leo'&&ip==='203.0.113.7'&&k==='login_failed'&&Date.parse(t+'Z')>=start&&Date.parse(t+'Z')<=end).length;
+ return 'Janela de '+new Date(start).toISOString().slice(11,19)+' a '+time+'. '+n+(n===1?' falha válida. ':' falhas válidas. ')+(n>=2?'Alerta para leo. A falha às 09:20 está no limite e ainda conta.':'Sem alerta para leo. A falha das 09:20 ficou fora.');
+});
+</script></html>
